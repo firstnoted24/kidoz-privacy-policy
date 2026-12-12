@@ -1,4 +1,10 @@
 const EMAIL = "bhautikrank.a06@gmail.com";
+const asset = (path) => {
+  const base = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  return `${base}${path.replace(/^\//, "")}`;
+};
 const UPDATED = "November 7, 2026";
 
 const contents = [
@@ -20,63 +26,63 @@ const contents = [
 ];
 
 const rail = [
-  "/assets/images/categories/cat_abc.png",
-  "/assets/images/categories/cat_123.png",
-  "/assets/images/categories/cat_colors.png",
-  "/assets/images/categories/cat_shapes.png",
-  "/assets/images/categories/cat_animals.png",
-  "/assets/images/categories/cat_fruits.png",
-  "/assets/images/categories/cat_birds.png",
-  "/assets/images/categories/cat_planet.png",
+  asset("/assets/images/categories/cat_abc.png"),
+  asset("/assets/images/categories/cat_123.png"),
+  asset("/assets/images/categories/cat_colors.png"),
+  asset("/assets/images/categories/cat_shapes.png"),
+  asset("/assets/images/categories/cat_animals.png"),
+  asset("/assets/images/categories/cat_fruits.png"),
+  asset("/assets/images/categories/cat_birds.png"),
+  asset("/assets/images/categories/cat_planet.png"),
 ];
 
 const sectionIcons = {
-  short: "/assets/images/kidoz/badge-super-star.png",
-  "on-device": "/assets/images/profiles/profile-3.png",
-  "not-collected": "/assets/images/fruits/Apple.png",
-  speech: "/assets/images/sound.png",
-  ads: "/assets/images/categories/cat_123.png",
-  use: "/assets/images/categories/cat_colors.png",
-  sharing: "/assets/images/animals/Kitten.png",
-  children: "/assets/images/school-girl.png",
-  parents: "/assets/images/school-boy.png",
-  retention: "/assets/images/categories/cat_months.png",
-  security: "/assets/images/categories/cat_shapes.png",
-  stores: "/assets/images/planet/Earth.png",
-  site: "/assets/images/categories/cat_planet.png",
-  changes: "/assets/images/kidoz/badge-keep-going.png",
-  contact: "/assets/images/kid-dog-char.png",
+  short: asset("/assets/images/kidoz/badge-super-star.png"),
+  "on-device": asset("/assets/images/profiles/profile-3.png"),
+  "not-collected": asset("/assets/images/fruits/Apple.png"),
+  speech: asset("/assets/images/sound.png"),
+  ads: asset("/assets/images/categories/cat_123.png"),
+  use: asset("/assets/images/categories/cat_colors.png"),
+  sharing: asset("/assets/images/animals/Kitten.png"),
+  children: asset("/assets/images/school-girl.png"),
+  parents: asset("/assets/images/school-boy.png"),
+  retention: asset("/assets/images/categories/cat_months.png"),
+  security: asset("/assets/images/categories/cat_shapes.png"),
+  stores: asset("/assets/images/planet/Earth.png"),
+  site: asset("/assets/images/categories/cat_planet.png"),
+  changes: asset("/assets/images/kidoz/badge-keep-going.png"),
+  contact: asset("/assets/images/kid-dog-char.png"),
 };
 
 const highlights = [
   {
     tone: "mint",
-    image: "/assets/images/categories/cat_abc.png",
+    image: asset("/assets/images/categories/cat_abc.png"),
     text: "Kidoz does not create an account and does not run its own server for child data.",
   },
   {
     tone: "sky-card",
-    image: "/assets/images/profiles/profile-1.png",
+    image: asset("/assets/images/profiles/profile-1.png"),
     text: "A child’s name, avatar, stars, and lesson progress stay on the device.",
   },
   {
     tone: "sun",
-    image: "/assets/images/categories/cat_flag.png",
+    image: asset("/assets/images/categories/cat_flag.png"),
     text: "Kidoz does not ask for location, contacts, photos, camera, or microphone.",
   },
   {
     tone: "pink",
-    image: "/assets/images/animals/Puppy.png",
+    image: asset("/assets/images/animals/Puppy.png"),
     text: "There is no chat and no social sharing.",
   },
   {
     tone: "grape",
-    image: "/assets/images/kidoz/badge-great-job.png",
-    text: "The iOS and Android apps include Google AdMob. Ads, when shown, are child-directed, G-rated, and not personalized.",
+    image: asset("/assets/images/kidoz/badge-great-job.png"),
+    text: "The Android apps include Google AdMob. Ads, when shown, are child-directed, G-rated, and not personalized.",
   },
   {
     tone: "coral",
-    image: "/assets/images/home-btn.png",
+    image: asset("/assets/images/home-btn.png"),
     text: "Uninstalling the app, or clearing its storage, deletes the profile on that device.",
   },
 ];
@@ -85,31 +91,19 @@ const stored = [
   {
     item: "Child’s first name",
     why: "Shown on the home screen. Typed on the welcome screen or edited later by a parent.",
-    image: "/assets/images/school-boy.png",
+    image: asset("/assets/images/school-boy.png"),
   },
   {
     item: "Chosen avatar",
     why: "A built-in picture chosen in the app. It is not a photo from the camera or camera roll.",
     images: [
-      "/assets/images/profiles/profile-2.png",
-      "/assets/images/profiles/profile-5.png",
-      "/assets/images/profiles/profile-7.png",
+      asset("/assets/images/profiles/profile-5.png"),
     ],
   },
   {
-    item: "Stars, finished lessons, and recent activity",
-    why: "Shows learning progress. Recent activity keeps the lesson name and the time it was finished, and only the latest entries are kept.",
-    image: "/assets/images/kidoz/badge-well-done.png",
-  },
-  {
-    item: "Sound on or off",
+    item: "Sound on",
     why: "Remembers whether lesson words are spoken.",
-    image: "/assets/images/sound.png",
-  },
-  {
-    item: "Setup flags",
-    why: "Remembers that the name was entered and that the short tutorial was seen.",
-    image: "/assets/images/kidoz/badge-super-star.png",
+    image: asset("/assets/images/sound.png"),
   },
 ];
 
@@ -152,13 +146,13 @@ export default function App() {
         <div className="hero">
           <img
             className="hero-side"
-            src="/assets/images/school-boy.png"
+            src={asset("/assets/images/school-boy.png")}
             alt="Kidoz boy character waving"
           />
           <div className="hero-card">
             <img
               className="logo"
-              src="/assets/app-icon/main-logo.png"
+              src={asset("/assets/app-icon/main-logo.png")}
               alt="Kidoz — Play, Learn, Grow"
             />
             <h1>Privacy Policy</h1>
@@ -170,7 +164,7 @@ export default function App() {
           </div>
           <img
             className="hero-side"
-            src="/assets/images/school-girl.png"
+            src={asset("/assets/images/school-girl.png")}
             alt="Kidoz girl character waving"
           />
         </div>
@@ -185,7 +179,7 @@ export default function App() {
         <article className="panel">
           <div className="lead">
             <img
-              src="/assets/images/kid-dog-char.png"
+              src={asset("/assets/images/kid-dog-char.png")}
               alt="A boy and his puppy, the Kidoz mascots"
             />
             <div>
@@ -299,7 +293,7 @@ export default function App() {
           <section id="ads">
             <SectionTitle id="ads">Advertising</SectionTitle>
             <p>
-              The iOS and Android apps include the Google Mobile Ads SDK
+              The Android apps include the Google Mobile Ads SDK
               (AdMob) so Kidoz can show ads. The web version does not load this
               SDK. The mobile apps are set up as follows:
             </p>
@@ -316,8 +310,7 @@ export default function App() {
               When the SDK runs, Google may process technical information
               needed to deliver, limit, and protect ads. That can include an
               IP address, device type, operating system, app version, an
-              advertising identifier, and whether an ad was shown. On iOS,
-              Apple’s SKAdNetwork may receive a limited signal about an ad.
+              advertising identifier, and whether an ad was shown.
               That signal is not the child’s name or lesson progress.
             </p>
             <p>
@@ -432,13 +425,13 @@ export default function App() {
           <section id="stores">
             <SectionTitle id="stores">Stores and regions</SectionTitle>
             <p>
-              This policy covers Kidoz on the Apple App Store, Google Play, and
+              This policy covers Kidoz on the Google Play, and
               the web version of the app. The same on-device storage practices
-              apply on each. Ads run in the iOS and Android apps.
+              apply on each. Ads run in the Android apps.
             </p>
             <p>
               Kidoz does not process payments and does not receive payment card
-              numbers. Apple and Google process their own store accounts under
+              numbers. Google process their own store accounts under
               their policies when you download the app.
             </p>
           </section>
@@ -473,9 +466,9 @@ export default function App() {
       </main>
 
       <footer>
-        <img src="/assets/images/animals/Puppy.png" alt="" />
+        <img src={asset("/assets/images/animals/Puppy.png")} alt="" />
         <p>Kidoz · com.kidozlearning.app · Last updated {UPDATED}</p>
-        <img src="/assets/images/fruits/Strawberry.png" alt="" />
+        <img src={asset("/assets/images/fruits/Strawberry.png")} alt="" />
       </footer>
     </>
   );

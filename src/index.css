@@ -10,8 +10,7 @@
   color-scheme: light;
   font: 600 18px/1.6 var(--sans);
   color: var(--ink);
-  background: #8fd4ff url("/assets/images/landing-bg.png") center center / cover
-    no-repeat fixed;
+  background: #8fd4ff var(--landing) center center / cover no-repeat fixed;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
